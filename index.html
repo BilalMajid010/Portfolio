@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body { box-sizing: border-box; }
+    * { font-family: 'Space Grotesk', sans-serif; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .project-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .project-card:hover { transform: translateY(-8px) scale(1.02); }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.8s ease-out forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .video-container { position: relative; overflow: hidden; }
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: all 0.3s ease;
+    }
+    .video-container:hover .play-button { transform: translate(-50%, -50%) scale(1.1); }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b6b, #feca57);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .skill-tag { transition: all 0.3s ease; }
+    .skill-tag:hover { transform: scale(1.05); }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full bg-gray-950 text-white overflow-auto">
+  <div class="w-full min-h-full relative">
+    <div class="blob w-96 h-96 bg-purple-600 top-0 left-0" style="animation-delay: 0s;"></div>
+    <div class="blob w-80 h-80 bg-pink-500 top-1/4 right-0" style="animation-delay: -2s;"></div>
+    <div class="blob w-72 h-72 bg-cyan-500 bottom-1/4 left-1/4" style="animation-delay: -4s;"></div>
+    <div class="blob w-64 h-64 bg-yellow-500 bottom-0 right-1/4" style="animation-delay: -6s;"></div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-gray-950/70 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#hero" class="font-display font-bold text-2xl gradient-text">Portfolio</a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#work" class="nav-link text-gray-300 hover:text-white transition-colors">Work</a>
+          <a href="#about" class="nav-link text-gray-300 hover:text-white transition-colors">About</a>
+          <a href="#contact" class="nav-link text-gray-300 hover:text-white transition-colors">Contact</a>
+        </div>
+        <a href="#contact" class="px-5 py-2 bg-gradient-to-r from-pink-500 to-orange-400 rounded-full text-sm font-semibold hover:shadow-lg hover:shadow-pink-500/30 transition-all"> Let's Talk </a>
+      </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6 pt-20">
+      <div class="text-center max-w-4xl mx-auto">
+        <p class="text-pink-400 font-medium mb-4 animate-slide-up opacity-0 delay-1">👋 Hello, I'm</p>
+        <h1 id="hero-title" class="font-display text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 gradient-text animate-slide-up opacity-0 delay-2">Bilal Majid</h1>
+        <h2 id="hero-subtitle" class="text-2xl md:text-3xl text-gray-300 font-light mb-6 animate-slide-up opacity-0 delay-3">Graphic Designer & Social Media Creator</h2>
+        <p id="hero-tagline" class="text-lg text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up opacity-0 delay-4">Crafting visual stories that captivate audiences and elevate brands across digital platforms</p>
+        <div class="flex flex-wrap justify-center gap-4 animate-slide-up opacity-0 delay-5">
+          <a href="#work" class="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-100 transition-all hover:scale-105"> View My Work </a>
+          <a href="#contact" class="px-8 py-4 border-2 border-white/30 rounded-full font-semibold hover:bg-white/10 transition-all"> Get In Touch </a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+          <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="relative py-24 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-pink-400 font-medium mb-4">Featured Projects</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold">Creative Work</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="project-card group cursor-pointer" onclick="openModal('project1')">
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-pink-500/20 to-purple-600/20 aspect-square">
+              <img src="images/project1.png" alt="Project image" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                <div><span class="text-pink-400 text-sm font-medium">Brand Identity</span><h3 class="text-xl font-bold mt-1">GYM POSTER-I</h3></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card group cursor-pointer" onclick="openModal('project2')">
+            <div class="video-container relative rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-500/20 to-blue-600/20 aspect-square">
+              <img src="images/project2-thumb.png" alt="TECH SERVICES AD" class="w-full h-full object-cover"/>
+              <div class="play-button w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                <div><span class="text-cyan-400 text-sm font-medium">Motion Graphics</span><h3 class="text-xl font-bold mt-1">TECH SERVICES AD</h3></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card group cursor-pointer" onclick="openModal('project3')">
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-yellow-500/20 to-orange-600/20 aspect-square">
+              <img src="images/project2.png" alt="Project image" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                <div><span class="text-yellow-400 text-sm font-medium">Social Media</span><h3 class="text-xl font-bold mt-1">GYM POSTER-II</h3></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card group cursor-pointer" onclick="openModal('project4')">
+            <div class="video-container relative rounded-2xl overflow-hidden bg-gradient-to-br from-green-500/20 to-teal-600/20 aspect-square">
+              <img src="images/project4-thumb.png" alt="Brand Animation" class="w-full h-full object-cover"/>
+              <div class="play-button w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                <div><span class="text-green-400 text-sm font-medium">Brand Animation</span><h3 class="text-xl font-bold mt-1">BOOK COVER AD</h3></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card group cursor-pointer" onclick="openModal('project5')">
+            <div class="video-container relative rounded-2xl overflow-hidden bg-gradient-to-br from-red-500/20 to-pink-600/20 aspect-square">
+              <img src="images/project5-thumb.png" alt="Promotional Video" class="w-full h-full object-cover"/>
+              <div class="play-button w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                <div><span class="text-red-400 text-sm font-medium">Promotional Video</span><h3 class="text-xl font-bold mt-1">RESTRAUNT AD-I</h3></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card group cursor-pointer" onclick="openModal('project6')">
+            <div class="video-container relative rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-500/20 to-purple-600/20 aspect-square">
+              <img src="images/project6-thumb.png" alt="Event Highlight Reel" class="w-full h-full object-cover"/>
+              <div class="play-button w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                <div><span class="text-indigo-400 text-sm font-medium">Event Highlight</span><h3 class="text-xl font-bold mt-1">RESTRAUNT AD-II</h3></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="relative py-24 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="relative">
+            <div class="aspect-square rounded-3xl bg-gradient-to-br from-pink-500/30 via-purple-500/30 to-cyan-500/30 overflow-hidden">
+              <img src="images/profile.jpg" alt="Bilal Majid" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div>
+            <p class="text-pink-400 font-medium mb-4">About Me</p>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Passionate Creative</h2>
+            <p id="about-text" class="text-gray-300 text-lg leading-relaxed mb-8">With 2+ years of experience in graphic design and social media content creation, I help brands tell their stories through compelling visuals.</p>
+            <div class="grid grid-cols-3 gap-6">
+              <div><p class="font-display text-3xl font-bold gradient-text">20+</p><p class="text-gray-400 text-sm">Happy Clients</p></div>
+              <div><p class="font-display text-3xl font-bold gradient-text">50+</p><p class="text-gray-400 text-sm">Projects Done</p></div>
+              <div><p class="font-display text-3xl font-bold gradient-text">2+</p><p class="text-gray-400 text-sm">Years Experience</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="relative py-24 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-pink-400 font-medium mb-4">Get In Touch</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">Let's Create Together</h2>
+        
+        <div class="flex justify-center gap-6 mb-12">
+          <a href="https://www.instagram.com/bilal_editz_/" target="_blank" class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] transition-all duration-300 group">
+  <svg class="w-7 h-7 text-gray-400 group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+  </svg>
+</a>
+
+      <a href="https://www.linkedin.com/in/bilal-majid-37b56225a/" target="_blank" class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#0077b5] transition-all duration-300 group">
+      <svg class="w-7 h-7 text-gray-400 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.731-2.004 1.437-.103.25-.129.599-.129.948v5.42h-3.554s.043-8.789 0-9.692h3.554v1.371c.43-.664 1.199-1.608 2.926-1.608 2.144 0 3.748 1.409 3.748 4.454v5.475zM5.337 9.433c-1.144 0-1.915-.759-1.915-1.71 0-.956.77-1.71 1.965-1.71 1.194 0 1.916.754 1.94 1.71 0 .951-.746 1.71-1.99 1.71zm1.446 11.019H3.894V9.761h2.889v10.691zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+      </a>
+
+      <a href="tel:+923103295731" class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#25d366] transition-all duration-300 group">
+      <svg class="w-7 h-7 text-gray-400 group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      </a>
+
+<a href="mailto:bilalmajid002@gmail.com" class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#ea4335] transition-all duration-300 group">
+  <svg class="w-7 h-7 text-gray-400 group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+    <polyline points="22,6 12,13 2,6"></polyline>
+  </svg>
+</a>
+          
+        </div>
+      </div>
+    </section>
+
+    <footer class="relative py-8 px-6 border-t border-white/10 text-center text-gray-500 text-sm">
+      © 2024 Bilal Majid. Crafted with ✨ and creativity.
+    </footer>
+  </div>
+
+  <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+    <button class="absolute top-6 right-6 text-white/70 hover:text-white text-5xl z-[1100] cursor-pointer" onclick="forceClose()">×</button>
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div id="modal-body" class="bg-gray-900 rounded-2xl p-8 max-w-2xl border border-white/10"></div>
+    </div>
+  </div>
+
+  <script>
+    const projects = {
+      project1: { title: 'GYM POSTER-I', category: 'Brand Identity', description: 'Dynamic gym branding with bold typography and energetic design elements to attract fitness enthusiasts.', type: 'image', file: 'images/project1.png' },
+      project2: { title: 'TECH SERVICES AD', category: 'Motion Graphics', description: 'Cutting-edge reveal animation showcasing modern technology services with sleek visual transitions.', type: 'video', file: 'videos/project2.mp4' },
+      project3: { title: 'GYM POSTER-II', category: 'Social Media', description: 'Instagram-optimized gym content series designed for consistent engagement and fitness community growth.', type: 'image', file: 'images/project2.png' },
+      project4: { title: 'BOOK COVER AD', category: 'Promotional Video', description: 'Animated book promotion with dynamic motion graphics highlighting cover design and literary appeal.', type: 'video', file: 'videos/project4.mp4' },
+      project5: { title: 'RESTRAUNT AD-I', category: 'Promotional Video', description: 'Mouth-watering restaurant promotional video featuring culinary highlights and appetizing food photography.', type: 'video', file: 'videos/project5.mp4' },
+      project6: { title: 'RESTRAUNT AD-II', category: 'Event Highlight', description: 'Professional restaurant event highlight reel showcasing dining ambiance, service quality, and customer experiences.', type: 'video', file: 'videos/project6.mp4' }
+    };
+
+    function openModal(projectId) {
+      const project = projects[projectId];
+      const modal = document.getElementById('modal');
+      const body = document.getElementById('modal-body');
+      let media = project.type === 'video' 
+        ? `<video controls autoplay class="w-full rounded-xl"><source src="${project.file}" type="video/mp4"></video>`
+        : `<img src="${project.file}" class="w-full h-full object-cover rounded-xl">`;
+
+      body.innerHTML = `
+        <span class="inline-block px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-sm font-medium mb-3">${project.category}</span>
+        <h3 class="text-2xl font-bold mb-4">${project.title}</h3>
+        <p class="text-gray-400 leading-relaxed mb-6">${project.description}</p>
+        <div class="aspect-video bg-gray-800 rounded-xl overflow-hidden flex items-center justify-center">${media}</div>
+      `;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceClose() {
+      const modal = document.getElementById('modal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      document.getElementById('modal-body').innerHTML = '';
+    }
+
+    function closeModal(event) { if (event.target.id === 'modal') forceClose(); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') forceClose(); });
+  </script>
+</body>
+</html>
